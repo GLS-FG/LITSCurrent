@@ -8,13 +8,13 @@
         @if ($errors->any())
             <x-alerts.error :message="'Para adjuntar el documento soluciona los siguientes errores:'" :errors="$errors" class="my-4" />
         @endif
-        <form action="{{ route('transportation-agencies.documents.store', ['transportation_agency' => $transportationAgency]) }}" enctype="multipart/form-data" method="POST">
+        <form action="{{ route('transportation-agencies.documents.store', ['transportation_agency' => $transportationAgency]) }}" enctype="multipart/form-data" method="POST" class="mt-8">
             @csrf
-            <div class="divide-y divide-gray-200 dark:divide-gray-700 rounded bg-white dark:bg-lits-blue-550 shadow-lits-card">
-                <div class="px-4 py-5 sm:px-6">
+            <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-lits-blue-450 bg-white dark:bg-lits-blue-550">
+                <div class="border-b border-gray-200 dark:border-lits-blue-450 px-6 py-5">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-50">Adjuntar documento a transportista</h3>
                 </div>
-                <div class="px-4 py-5 sm:p-6">
+                <div class="p-6">
                     <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
                         <input id="document_type_id" name="document_type_id" type="hidden" value="5"/>
                         <div
@@ -65,8 +65,8 @@
                             }"
                         >
                             <div x-ref="dnd"
-                                 class="relative border border-dashed border-gray-900/25 dark:border-white/20 px-6 py-10 rounded cursor-pointer"
-                                 :class="isDragging ? 'bg-indigo-50' : ''"
+                                 class="relative cursor-pointer rounded-lg border border-dashed border-gray-200 dark:border-lits-blue-450 px-6 py-10 hover:bg-gray-50 dark:hover:bg-white/[0.03]"
+                                 :class="isDragging ? 'bg-indigo-50 dark:bg-indigo-500/10' : ''"
                             >
                                 <input accept="*" type="file" id="attachments" name="attachments[]" title="" x-ref="file"
                                        multiple
@@ -83,17 +83,17 @@
                                     <p class="text-xs/6 text-gray-400 dark:text-gray-500">Máx. 25 MB</p>
                                 </div>
                             </div>
-                            <div x-show="showFiles" class="mt-4 rounded-md border border-gray-200 dark:border-lits-blue-450 divide-y divide-gray-200 dark:divide-gray-700">
+                            <div x-show="showFiles" class="mt-4 rounded-lg border border-gray-200 dark:border-lits-blue-450 divide-y divide-gray-100 dark:divide-lits-blue-450">
                                 <template x-for="(file, index) in files" :key="index">
-                                    <div class="flex items-center p-4">
+                                    <div class="flex items-center px-4 py-3">
                                         <div class="space-y-0.5">
-                                            <p class="font-medium text-gray-900 dark:text-gray-50" x-text="file.name"></p>
+                                            <p class="text-sm font-medium text-gray-900 dark:text-gray-50" x-text="file.name"></p>
                                             <p class="text-xs text-gray-500 dark:text-gray-400" x-text="readableSize(file)"></p>
                                             <p x-show="sizeError(file) != ''" class="text-sm text-red-500 dark:text-red-400" x-text="sizeError(file)"></p>
                                         </div>
                                         <div class="ml-auto pl-3">
                                             <div class="-mx-1.5 -my-1.5">
-                                                <button @click="removeItem(index)" type="button" class="inline-flex rounded-md  p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:ring-offset-gray-50 focus:outline-hidden">
+                                                <button @click="removeItem(index)" type="button" class="inline-flex rounded-md p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:cursor-pointer focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:ring-offset-gray-50 focus:outline-hidden">
                                                     <span class="sr-only">Dismiss</span>
                                                     <i class="fa-regular fa-xmark"></i>
                                                 </button>
@@ -106,11 +106,9 @@
 
                     </div>
                 </div>
-                <div class="px-4 py-4 sm:px-6">
-                    <div class="mt-6 flex items-center justify-end gap-x-6">
-                        <a href="{{ route('transportation-agencies.show', ['transportation_agency' => $transportationAgency->id]) }}" class="text-sm/6 font-semibold text-gray-900 dark:text-gray-50">Cancelar</a>
-                        <button type="submit" class="rounded bg-lits-red-500 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-lits-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lits-red-450 hover:cursor-pointer">Adjuntar</button>
-                    </div>
+                <div class="flex items-center justify-end gap-x-6 border-t border-gray-200 dark:border-lits-blue-450 bg-gray-50 dark:bg-white/[0.02] px-6 py-4">
+                    <a href="{{ route('transportation-agencies.show', ['transportation_agency' => $transportationAgency->id]) }}" class="text-sm font-semibold text-gray-900 dark:text-gray-50 hover:underline">Cancelar</a>
+                    <button type="submit" class="rounded-lg bg-lits-red-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-lits-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lits-red-450 hover:cursor-pointer">Adjuntar</button>
                 </div>
             </div>
         </form>

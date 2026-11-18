@@ -10,16 +10,16 @@
         @endif
         <form action="{{ route('orders.warehouse-storages.privates.store', ['order' => $order, 'warehouse_storage' => $storage]) }}" enctype="multipart/form-data" method="POST" class="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-3">
             @csrf
-            <div class="h-fit lg:col-span-2 divide-y divide-gray-200 dark:divide-gray-700 rounded bg-white dark:bg-lits-blue-550 shadow-lits-card">
-                <div class="px-4 py-5 sm:px-6">
+            <div class="h-fit lg:col-span-2 overflow-hidden rounded-xl border border-gray-200 dark:border-lits-blue-450 bg-white dark:bg-lits-blue-550">
+                <div class="border-b border-gray-200 dark:border-lits-blue-450 px-6 py-5">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-50">Adjuntar documento interno a orden</h3>
                 </div>
-                <div class="px-4 py-5 sm:p-6">
+                <div class="p-6">
                     <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
                         <div class="sm:col-span-3">
                             <label for="private_document_type_id" class="block text-sm/6 font-medium text-gray-900 dark:text-gray-50">Tipo de documento</label>
                             <div class="mt-2 grid grid-cols-1">
-                                <select id="private_document_type_id" name="private_document_type_id" autocomplete="off" class="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white dark:bg-lits-blue-550 py-1.5 pr-8 pl-3 text-base text-gray-900 dark:text-gray-50 outline-1 -outline-offset-1 outline-gray-300 dark:outline-gray-600 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6">
+                                <select id="private_document_type_id" name="private_document_type_id" autocomplete="off" class="col-start-1 row-start-1 w-full appearance-none rounded-lg border border-gray-200 dark:border-lits-blue-450 bg-white dark:bg-lits-blue-600 py-2.5 pr-8 pl-3 text-sm text-gray-900 dark:text-gray-50 focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-600">
                                     @foreach ($documents as $document)
                                         <option value= {{ $document->id }} @selected(old('private_document_type_id') == $document->id)>{{ $document->name }}  </option>
                                     @endforeach
@@ -77,8 +77,8 @@
                                     }"
                         >
                             <div x-ref="dnd"
-                                 class="relative border border-dashed border-gray-900/25 dark:border-white/20 px-6 py-10 rounded cursor-pointer"
-                                 :class="isDragging ? 'bg-indigo-50' : ''"
+                                 class="relative cursor-pointer rounded-lg border border-dashed border-gray-200 dark:border-lits-blue-450 px-6 py-10 hover:bg-gray-50 dark:hover:bg-white/[0.03]"
+                                 :class="isDragging ? 'bg-indigo-50 dark:bg-indigo-500/10' : ''"
                             >
                                 <input accept="*" type="file" id="attachments" name="attachments[]" title="" x-ref="file"
                                        multiple
@@ -95,17 +95,17 @@
                                     <p class="text-xs/6 text-gray-400 dark:text-gray-500">Máx. 25 MB</p>
                                 </div>
                             </div>
-                            <div x-show="showFiles" class="mt-4 rounded-md border border-gray-200 dark:border-lits-blue-450 divide-y divide-gray-200 dark:divide-gray-700">
+                            <div x-show="showFiles" class="mt-4 rounded-lg border border-gray-200 dark:border-lits-blue-450 divide-y divide-gray-100 dark:divide-lits-blue-450">
                                 <template x-for="(file, index) in files" :key="index">
-                                    <div class="flex items-center p-4">
+                                    <div class="flex items-center px-4 py-3">
                                         <div class="space-y-0.5">
-                                            <p class="font-medium text-gray-900 dark:text-gray-50" x-text="file.name"></p>
+                                            <p class="text-sm font-medium text-gray-900 dark:text-gray-50" x-text="file.name"></p>
                                             <p class="text-xs text-gray-500 dark:text-gray-400" x-text="readableSize(file)"></p>
                                             <p x-show="sizeError(file) != ''" class="text-sm text-red-500 dark:text-red-400" x-text="sizeError(file)"></p>
                                         </div>
                                         <div class="ml-auto pl-3">
                                             <div class="-mx-1.5 -my-1.5">
-                                                <button @click="removeItem(index)" type="button" class="inline-flex rounded-md  p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:ring-offset-gray-50 focus:outline-hidden">
+                                                <button @click="removeItem(index)" type="button" class="inline-flex rounded-md p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:cursor-pointer focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:ring-offset-gray-50 focus:outline-hidden">
                                                     <span class="sr-only">Dismiss</span>
                                                     <i class="fa-regular fa-xmark"></i>
                                                 </button>
@@ -118,24 +118,25 @@
 
                     </div>
                 </div>
-                <div class="px-4 py-4 sm:px-6">
-                    <div class="mt-6 flex items-center justify-end gap-x-6">
-                        <a href="{{ route('orders.warehouse-storages.show', ['order' => $order->id, 'warehouse_storage' => $storage->id]) }}" class="text-sm/6 font-semibold text-gray-900 dark:text-gray-50">Cancelar</a>
-                        <button type="submit" class="rounded bg-lits-red-500 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-lits-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lits-red-450 hover:cursor-pointer">Adjuntar</button>
-                    </div>
+                <div class="flex items-center justify-end gap-x-6 border-t border-gray-200 dark:border-lits-blue-450 bg-gray-50 dark:bg-white/[0.02] px-6 py-4">
+                    <a href="{{ route('orders.warehouse-storages.show', ['order' => $order->id, 'warehouse_storage' => $storage->id]) }}" class="text-sm font-semibold text-gray-900 dark:text-gray-50 hover:underline">Cancelar</a>
+                    <button type="submit" class="rounded-lg bg-lits-red-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-lits-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lits-red-450 hover:cursor-pointer">Adjuntar</button>
                 </div>
             </div>
 
-            <div class="divide-y divide-gray-200 dark:divide-gray-700 rounded bg-white dark:bg-lits-blue-550 shadow-xs h-fit">
-                <div class="px-4 py-5 sm:px-6">
+            <div class="h-fit overflow-hidden rounded-xl border border-gray-200 dark:border-lits-blue-450 bg-white dark:bg-lits-blue-550">
+                <div class="border-b border-gray-200 dark:border-lits-blue-450 px-6 py-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-50">Orden de servicio</h3>
                         <div class="flex shrink-0">
-                            <span class="inline-flex items-center rounded-md  px-2 py-1 text-xs font-medium  ring-1 ring-inset {{ $order->order_status_id->badgeColor() }}">{{ $order->order_status_id->label() }}</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset {{ $order->order_status_id->badgeColor() }}">
+                                <span class="size-1.5 rounded-full {{ $order->order_status_id->dotColor() }}"></span>
+                                {{ $order->order_status_id->label() }}
+                            </span>
                         </div>
                     </div>
                 </div>
-                <div class="px-4 py-5 sm:p-6 space-y-6">
+                <div class="p-6 space-y-6">
                     <div class="">
                         <dt class="text-xs text-gray-400 dark:text-gray-500"># Orden</dt>
                         <dd class="mt-1 text-sm text-gray-700 dark:text-gray-300 sm:col-span-2 sm:mt-0">{{ $order->code }}</dd>
